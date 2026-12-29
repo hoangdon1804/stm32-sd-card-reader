@@ -1,0 +1,13 @@
+# File sinh ra khi build
+/Debug/
+/Release/
+*.launch
+
+# CubeIDE tu ghi lai theo tung may
+/.settings/language.settings.xml
+
+# Khac
+*.bak
+*~
+.DS_Store
+Thumbs.db
