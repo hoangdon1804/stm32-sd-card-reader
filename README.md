@@ -19,7 +19,6 @@
   - Xung nhịp hệ thống **168 MHz** (HSE 8 MHz, `PLLM = 4`, `PLLN = 168`, `PLLP = 2`, `PLLQ = 7` sinh đúng **48 MHz** cho `USB_OTG_HS`; Flash 5 Wait States; `AHB = 168 MHz`, `APB1 = 42 MHz`, `APB2 = 84 MHz`).
   - Cấu hình `USART1` (`PA9`/`PA10`, `115200 8N1`) và chuyển hướng `printf` qua `__io_putchar()` trong `Core/Src/main.c` để xuất log debug ra cổng COM ảo của ST-LINK.
   - Cấu hình GPIO, MSP và trình phục vụ ngắt (`OTG_HS_IRQHandler`, `SysTick_Handler`) trong `Core/Inc/main.h`, `Core/Src/main.c`, `Core/Src/stm32f4xx_hal_msp.c`, `Core/Src/stm32f4xx_it.c`.
-- Tích hợp toàn bộ các tầng driver/middleware vào vòng lặp chính (`App_Init`, `App_Loop`), quản lý build/nạp trên STM32CubeIDE và kiểm thử tổng thể trên mạch thật.
 
 ### 2.2. Lắp mạch module microSD (`OKY3001`) & Driver thẻ SD qua `SPI4` — *Nguyễn Hà Anh Tuấn (`20230076`)*
 - Thiết kế đấu nối phần cứng module microSD **OKY3001** với kit `STM32F429I-DISC1` trên bus `SPI4` (`PE2` = SCK, `PE5` = MISO bật Pull-up nội, `PE6` = MOSI, `PE4` = `SD_CS`, `GND` và nguồn **5V** do module tích hợp sẵn IC ổn áp 3.3V); kiểm tra chất lượng đường truyền SPI và độ ổn định khi rút/cắm thẻ nóng.
